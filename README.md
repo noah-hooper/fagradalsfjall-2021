@@ -13,7 +13,7 @@ After cloning or downloading the repository, open **output/Fagradalsfjall.html**
 | --- | --- |
 | Aerial photo | The 24 photographed flights, with optional highlighting of newly covered ground |
 | Surface change | New ground in gold, thickening on earlier lava in red, and lowering in blue across 30 surveys |
-| Photo + change | The same change colors inside the later lava outline and that flight’s photograph around it |
+| Photo + change | Optional visual view of surrounding landscape with Surface change |
 
 Select **Draw section** and drag between two points. The profiles update during playback. In **3D terrain**, drag to orbit, right-drag to pan, and scroll to zoom. **Fullscreen** puts the terrain beside the timeline and profiles.
 
