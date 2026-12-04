@@ -1,0 +1,857 @@
+{
+  "raster_engine": "native CUDA raster",
+  "surfaces": [
+    {
+      "survey": "preeruption",
+      "grid": {
+        "common_cells": 5173125,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210320_0745",
+      "grid": {
+        "common_cells": 111675,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 1348,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 13633,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 0,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": null
+      }
+    },
+    {
+      "survey": "20210320_1240",
+      "grid": {
+        "common_cells": 88581,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 2021,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 18510,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 13497,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210321_1130",
+      "grid": {
+        "common_cells": 67776,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 2240,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 34052,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 18342,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210322_1322",
+      "grid": {
+        "common_cells": 2405256,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 2234,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 42483,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 33632,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210323_1005",
+      "grid": {
+        "common_cells": 226272,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 2293,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 44578,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 39914,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210326_1252",
+      "grid": {
+        "common_cells": 2984295,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 2562,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 56676,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 40809,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210329_1319",
+      "grid": {
+        "common_cells": 2985098,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 2750,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 68751,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 56451,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210330_1311",
+      "grid": {
+        "common_cells": 3012457,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 2405,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 66541,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 63945,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210331_1210",
+      "grid": {
+        "common_cells": 325536,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 2875,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 72417,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 64864,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210405_1010",
+      "grid": {
+        "common_cells": 552326,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 2900,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 81150,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 71287,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210405_1416",
+      "grid": {
+        "common_cells": 659368,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 5059,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 87560,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 80042,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210406_1338",
+      "grid": {
+        "common_cells": 2055798,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 6188,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 113093,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 83100,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210408_1325",
+      "grid": {
+        "common_cells": 769222,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 8077,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 146739,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 103513,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210412_1210",
+      "grid": {
+        "common_cells": 596464,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 8521,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 176703,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 138842,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210418_1230",
+      "grid": {
+        "common_cells": 1997525,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 9665,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 226391,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 173593,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210421_1330",
+      "grid": {
+        "common_cells": 1182335,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 10642,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 248165,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 218547,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210426_1515",
+      "grid": {
+        "common_cells": 3255751,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 12250,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 288351,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 247932,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210428_1249",
+      "grid": {
+        "common_cells": 1187475,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 12309,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 298256,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 287526,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210503_1545",
+      "grid": {
+        "common_cells": 3427923,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 12392,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 360385,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 295535,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210510_1242",
+      "grid": {
+        "common_cells": 2814888,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 12785,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 445970,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 359669,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210518_1730",
+      "grid": {
+        "common_cells": 3839849,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 13251,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 514954,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 444524,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210602_1522",
+      "grid": {
+        "common_cells": 2851859,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 17230,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 644834,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 500243,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210611_1250",
+      "grid": {
+        "common_cells": 3795460,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 21030,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 806607,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 644526,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210626_1330",
+      "grid": {
+        "common_cells": 4722213,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 24390,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 956303,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 805766,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210702_1249",
+      "grid": {
+        "common_cells": 5049645,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 24676,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 966105,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 948509,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210727_1000",
+      "grid": {
+        "common_cells": 4983440,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 22789,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 1071110,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 964478,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210808_1717",
+      "grid": {
+        "common_cells": 3840682,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 23108,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 1091123,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 1068362,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210909_1600",
+      "grid": {
+        "common_cells": 3852804,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 22181,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 1156506,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 1090388,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210917_1330",
+      "grid": {
+        "common_cells": 3564472,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 23443,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 1203692,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 1155321,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    },
+    {
+      "survey": "20210930_1420",
+      "grid": {
+        "common_cells": 4365273,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "flow_edge": {
+        "common_cells": 23536,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "offset_error_m": 0.0,
+      "thickness": {
+        "common_cells": 1212145,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "common_cells": 1202819,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0,
+        "rmse_m": 0.0
+      }
+    }
+  ],
+  "footprints_verified_against_GEOS": true,
+  "tolerance_m": 0.001,
+  "passed": true
+}

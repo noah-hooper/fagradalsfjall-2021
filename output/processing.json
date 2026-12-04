@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "footprints": "cugeo",
+  "raster": "cuGeo Raster + CuPy",
+  "surveys": 30,
+  "aerial_flights": 24,
+  "timings": {
+    "footprint_masks_s": 3.85824357599995,
+    "alignment_and_vertical_registration_s": 32.4277884789999,
+    "intervals_and_change_maps_s": 53.73602717599988,
+    "reconstruction_s": 270.4920196190001
+  }
+}

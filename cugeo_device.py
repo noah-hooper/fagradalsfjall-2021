@@ -51,7 +51,7 @@ def compiler(stack):
     raise RuntimeError("Set CUGEO_NVRTC to the full path of the NVIDIA NVRTC DLL.")
 
 
-def compile_ptx(lib, arch):
+def compile_ptx(lib, arch, source=None):
     header = (HERE/"vendor"/"ring_classification.cuh").read_bytes().replace(b"\r\n", b"\n")
     identity = hashlib.sha1(b"blob " + str(len(header)).encode() + b"\0" + header).hexdigest()
     if identity != UPSTREAM_BLOB:
@@ -62,7 +62,8 @@ def compile_ptx(lib, arch):
     headers = (S*3)(header, b"#pragma once\n", b"#pragma once\ntypedef unsigned char uint8_t;\ntypedef unsigned long long uint64_t;\n")
     program = P()
     create = bind(lib, "nvrtcCreateProgram", ct.POINTER(P), S, S, I, ct.POINTER(S), ct.POINTER(S))
-    check(create(ct.byref(program), (HERE/"footprint.cu").read_bytes(), b"footprint.cu", 3, headers, names), "nvrtcCreateProgram")
+    source = source or HERE/"footprint.cu"
+    check(create(ct.byref(program), source.read_bytes(), source.name.encode(), 3, headers, names), "nvrtcCreateProgram")
     try:
         options = (S*2)(b"--std=c++17", f"--gpu-architecture=compute_{arch}".encode())
         status = bind(lib,"nvrtcCompileProgram",P,I,ct.POINTER(S))(program,2,options)

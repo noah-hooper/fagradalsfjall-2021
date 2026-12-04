@@ -1,5 +1,8 @@
 const $ = id => document.getElementById(id);
 const rows = D.metrics, hasDEM = D.profiles.length > 0;
+const footprintEngine = D.backend === 'cugeo' ? 'cuGeo Geometry' : 'GEOS';
+$('processing-engine').textContent = 'v2 \u00b7 ' + footprintEngine + ' footprints' +
+  (hasDEM ? ' \u00b7 ' + D.rasterEngine + ' elevations. ' : '. ');
 const [west,north,east,south] = D.bounds;
 const preset = [[D.section[0],D.section[2]],[D.section[1],D.section[2]]];
 const phaseNames = ['Post-eruption','Phase 1 · Geldingadalir vents','Phase 2 · New fissures',

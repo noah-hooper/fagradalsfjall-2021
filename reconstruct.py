@@ -11,6 +11,8 @@ import re
 import sqlite3
 import warnings
 import zipfile
+from contextlib import nullcontext
+from time import perf_counter
 
 import numpy as np
 import rasterio
@@ -23,7 +25,10 @@ from scipy.ndimage import distance_transform_edt, median_filter
 HERE = Path(__file__).resolve().parent
 OUTLINES = {p.name.split("_", 1)[1][:13]: p for p in sorted((HERE/"data").rglob("Outline_*.gpkg"))
             if "__MACOSX" not in p.parts}
-SURVEYS = tuple(sorted(OUTLINES))
+PACKAGED = json.loads((HERE/"data"/"flow-outlines.json").read_text(encoding="utf8"))
+if PACKAGED["crs"] != "EPSG:3057":
+    raise ValueError("Packaged flow outlines must use ISN93")
+SURVEYS = tuple(sorted(PACKAGED["wkb"]))
 REFERENCE = {"20210426_1515": (18.4, "greater than"), "20210626_1330": (80., "rounded"),
              "20210909_1600": (143., "rounded")}
 
@@ -69,6 +74,13 @@ def polygon_from_gpkg(file):
     return polygon
 
 
+def survey_polygons():
+    """Use original GeoPackages when available, or their bundled 2D geometry."""
+    return [polygon_from_gpkg(OUTLINES[s]) if s in OUTLINES else
+            shapely.from_wkb(base64.b64decode(PACKAGED["wkb"][s], validate=True))
+            for s in SURVEYS]
+
+
 def footprint_masks(polygons, backend, verify=False):
     """Each survey is classified on the same grid, including boundary centres."""
     if backend == "cugeo":
@@ -88,13 +100,15 @@ def footprint_masks(polygons, backend, verify=False):
     return masks, device
 
 
-def load_dem(archive, member):
+def load_dem(archive, member, engine=None):
     # GDAL handles the original ZSTD compression, internal masks and no-data tags.
     with rasterio.MemoryFile(archive.read(member)) as memory, memory.open() as src:
         if src.crs is None or src.crs.to_epsg() != 3057:
             raise ValueError(f"Unexpected CRS in {member}: {src.crs}")
-        result = np.full(SHAPE, np.nan, dtype=np.float32)
         source = src.read(1, masked=True).astype(np.float32).filled(np.nan)
+        if engine is not None:
+            return engine.align(source,src.transform,GRID,SHAPE)
+        result = np.full(SHAPE, np.nan, dtype=np.float32)
         reproject(source, result, src_transform=src.transform, src_crs=src.crs,
                   dst_transform=GRID, dst_crs=src.crs, src_nodata=np.nan,
                   dst_nodata=np.nan, resampling=Resampling.bilinear)
@@ -109,7 +123,7 @@ def one_member(archive, term):
     return matches[0]
 
 
-def elevation_series(path, masks):
+def elevation_series(path, masks, engine):
     digest = hashlib.sha256()  # record provenance in the output
     md5 = hashlib.md5()
     with path.open("rb") as stream:
@@ -119,19 +133,25 @@ def elevation_series(path, masks):
     if md5.hexdigest() != "82d51d5cedd1353958e24a13b097de50":
         raise ValueError("DEM ZIP differs from the Zenodo v1.2 archive (MD5 mismatch)")
     with zipfile.ZipFile(path) as archive:
-        pre = load_dem(archive, one_member(archive, "preeruption"))
+        pre = load_dem(archive, one_member(archive, "preeruption"),engine)
         surfaces, offsets, controls = [], [], []
         known_lava = np.zeros(SHAPE, dtype=bool)
         for stamp, mask in zip(SURVEYS, masks):
-            dem = load_dem(archive, one_member(archive, stamp))
+            dem = load_dem(archive, one_member(archive, stamp),engine)
             known_lava |= mask
             stable = distance_transform_edt(~known_lava, sampling=DX) > 30
-            differences = (dem - pre)[stable]
-            differences = differences[np.isfinite(differences)]
-            if differences.size < 1000:
+            if engine is None:
+                differences=(dem-pre)[stable]
+                differences=differences[np.isfinite(differences)]
+                count,offset=differences.size,float(np.median(differences))
+                corrected=dem-offset
+            else:
+                stable=engine.array(stable)
+                count,offset=engine.median(engine.subtract(dem,pre),stable)
+                corrected=engine.subtract(dem,np.float32(offset))
+            if count < 1000:
                 raise ValueError(f"Insufficient stable terrain for {stamp}")
-            offset = float(np.median(differences))
-            surfaces.append(dem - offset)
+            surfaces.append(corrected)
             offsets.append(offset)
             controls.append(stable)
     return pre, surfaces, offsets, controls, digest.hexdigest()
@@ -157,7 +177,32 @@ def off_flow_stats(change, stable, stamp):
     return len(control), centre, nmad, abs(centre) + 1.96*nmad
 
 
-def photo_intervals(photos, masks, surfaces, pre, controls):
+def compare_interval(dem,previous,pre,mask,new,shared,stable,stamp,engine):
+    if engine is None:
+        change,thickness=dem-previous,dem-pre
+        count,centre,nmad,threshold=off_flow_stats(change,stable,stamp)
+        def measure(z,m):
+            return volume(z,m),coverage(z,m)
+    else:
+        change,thickness=engine.subtract(dem,previous),engine.subtract(dem,pre)
+        count,centre=engine.median(change,stable)
+        if count<1000:raise ValueError(f"Insufficient off-flow overlap for {stamp}")
+        _,mad=engine.median(change,stable,centre)
+        nmad=float(np.float32(1.4826)*np.float32(mad))
+        threshold=abs(centre)+1.96*nmad
+        def measure(z,m):
+            stats=engine.measure(z,engine.array(m))
+            return stats.volume(DX),stats.coverage
+    v_new,p_new=measure(thickness,new)
+    v_old,p_old=measure(change,shared)
+    v_total,p_total=measure(thickness,mask)
+    row=dict(stable_cells=count,stable_median_m=centre,stable_NMAD_m=nmad,display_threshold_m=threshold,
+             new_volume_Mm3=v_new,old_net_volume_Mm3=v_old,new_valid_pct=p_new,shared_valid_pct=p_old,
+             cumulative_valid_pct=p_total,cumulative_Mm3=v_total)
+    return (engine.host(change) if engine else change),row
+
+
+def photo_intervals(photos, masks, surfaces, pre, controls, engine):
     """Compare each photograph with the previous actual photograph in the archive."""
     previous_mask = np.zeros(SHAPE, dtype=bool)
     previous_surface = pre
@@ -172,15 +217,13 @@ def photo_intervals(photos, masks, surfaces, pre, controls):
                    earlier_only_km2=float((previous_mask & ~mask).sum()*DX**2/1e6))
         if dem is not None:
             from aerial import jpeg_uri
-            change, thickness = dem-previous_surface, dem-pre
-            threshold = off_flow_stats(change, controls[i], SURVEYS[i])[3]
-            row["display_threshold_m"] = threshold
+            change,values=compare_interval(dem,previous_surface,pre,mask,new,shared,controls[i],SURVEYS[i],engine)
+            for key in ('display_threshold_m','new_volume_Mm3','old_net_volume_Mm3','new_valid_pct','shared_valid_pct'):
+                row[key]=values[key]
             with Image.open(io.BytesIO(base64.b64decode(img.split(",", 1)[1]))) as photo:
                 rgb = np.array(photo)
-            paint_change(rgb, new, shared, change, threshold)
+            paint_change(rgb, new, shared, change, row['display_threshold_m'])
             hybrids[i] = jpeg_uri(Image.fromarray(rgb))
-            row.update(new_volume_Mm3=volume(thickness,new), old_net_volume_Mm3=volume(change,shared),
-                       new_valid_pct=coverage(thickness,new), shared_valid_pct=coverage(change,shared))
         results[i] = row
         previous_mask, previous_surface = mask, dem
     return results, hybrids
@@ -297,10 +340,12 @@ def terrain_grid(surfaces, masks):
     return terrain
 
 
-def reconstruct(args):
+def reconstruct(args,engine):
+    started=perf_counter()
+    timings={}
     if not SURVEYS:
         raise ValueError("No dated flow outlines found in data/")
-    polygons = [polygon_from_gpkg(OUTLINES[s]) for s in SURVEYS]
+    polygons = survey_polygons()
     # April 28 lacks a CRS tag. The archive identifies ISN93, and the coordinates
     # can be checked directly against the dated ISN93 outlines on either side.
     if "20210428_1249" in SURVEYS:
@@ -309,12 +354,18 @@ def reconstruct(args):
             overlap = neighbor.intersection(polygons[i]).area / min(neighbor.area, polygons[i].area)
             if overlap < 0.95:
                 raise ValueError("April 28 outline does not match its ISN93 neighbors")
+    t=perf_counter()
     masks, device = footprint_masks(polygons, args.backend, args.verify_cpu)
+    timings['footprint_masks_s']=perf_counter()-t
     pre, surfaces, offsets, digest = None, [None]*len(SURVEYS), [None]*len(SURVEYS), None
     controls = []
     if args.dem_zip:
-        pre, surfaces, offsets, controls, digest = elevation_series(args.dem_zip, masks)
-    base = relief(pre)
+        t=perf_counter()
+        pre, surfaces, offsets, controls, digest = elevation_series(args.dem_zip, masks,engine)
+        timings['alignment_and_vertical_registration_s']=perf_counter()-t
+    host_pre=engine.host(pre) if engine and pre is not None else pre
+    base = relief(host_pre)
+    t=perf_counter()
     metrics, images = [], []
     previous_mask = np.zeros(SHAPE, dtype=bool)
     previous = pre
@@ -330,28 +381,28 @@ def reconstruct(args):
                    published_volume_Mm3=ref, published_qualifier=qualifier, datum_offset_m=offsets[i])
         diff, threshold = None, None
         if dem is not None:
-            diff = dem - previous
-            count, centre, nmad, threshold = off_flow_stats(diff, controls[i], stamp)
-            thickness = dem-pre
-            v_old, v_new = volume(diff, shared), volume(thickness, new)
-            v_total = volume(thickness, mask)
-            row.update(stable_cells=count, stable_median_m=centre, stable_NMAD_m=nmad,
-                       display_threshold_m=threshold, new_volume_Mm3=v_new, old_net_volume_Mm3=v_old,
-                       new_valid_pct=coverage(thickness,new), shared_valid_pct=coverage(diff,shared),
-                       cumulative_valid_pct=coverage(thickness,mask), cumulative_Mm3=v_total,
-                       published_difference_Mm3=v_total-ref if v_total is not None and qualifier == "rounded" else None)
+            diff,values=compare_interval(dem,previous,pre,mask,new,shared,controls[i],stamp,engine)
+            row.update(values)
+            threshold=values['display_threshold_m']
+            v_total=values['cumulative_Mm3']
+            row['published_difference_Mm3']=v_total-ref if v_total is not None and qualifier=='rounded' else None
+            row['raster_engine']=engine.label if engine else 'GDAL + NumPy'
         images.append(map_image(base, new, shared, diff, threshold))
         metrics.append(row)
         previous_mask, previous = mask, dem
-    profiles = [profile(v) for v in [pre, *surfaces]] if pre is not None else []
+    timings['intervals_and_change_maps_s']=perf_counter()-t
+    host_surfaces=[engine.host(v) for v in surfaces] if engine and pre is not None else surfaces
+    profiles = [profile(v) for v in [host_pre, *host_surfaces]] if pre is not None else []
     data = dict(metrics=metrics, maps=images, profiles=profiles, bounds=[WEST,NORTH,EAST,SOUTH],
                 section=SECTION, device=device, sha256=digest, step=4, backend=args.backend)
     if pre is not None:
-        data["terrain"] = terrain_grid([pre, *surfaces],masks)
+        data["terrain"] = terrain_grid([host_pre, *host_surfaces],masks)
     if args.ortho_zip:
         from aerial import photo_series
         data["photos"],data["markedPhotos"],data["detailMasks"] = photo_series(args.ortho_zip,SURVEYS,masks,base,GRID)
-        data["photoIntervals"],data["hybrids"] = photo_intervals(data["photos"],masks,surfaces,pre,controls)
+        data["photoIntervals"],data["hybrids"] = photo_intervals(data["photos"],masks,surfaces,pre,controls,engine)
+    data['version']=2
+    data['rasterEngine']=(engine.label if engine else 'GDAL + NumPy') if pre is not None else None
     args.output.mkdir(parents=True, exist_ok=True)
     html = build_viewer(data)
     (args.output/"Fagradalsfjall.html").write_text(html,encoding="utf8")
@@ -359,7 +410,11 @@ def reconstruct(args):
         w=csv.DictWriter(f,fieldnames=list(metrics[-1]))
         w.writeheader()
         w.writerows(metrics)
-    print(json.dumps(metrics,indent=2,allow_nan=False))
+    timings['reconstruction_s']=perf_counter()-started
+    receipt=dict(version=2,footprints=args.backend,raster=data['rasterEngine'],surveys=len(metrics),
+                 aerial_flights=sum(bool(p) for p in data.get('photos',[])),timings=timings)
+    (args.output/'processing.json').write_text(json.dumps(receipt,indent=2),encoding='utf8')
+    print(json.dumps(receipt,indent=2))
 
 
 def build_viewer(data):
@@ -375,4 +430,14 @@ if __name__ == "__main__":
     parser.add_argument("--backend", choices=["cugeo","cpu"], default="cugeo", help="Footprint spatial join")
     parser.add_argument("--output", type=Path, default=HERE/"output")
     parser.add_argument("--verify-cpu", action="store_true", help="Cross-check every GPU label against GEOS")
-    reconstruct(parser.parse_args())
+    parser.add_argument("--raster-engine", choices=["cugeo","cuda-native","reference"],
+                        help="DEM processing: cuGeo Raster + CuPy (default), explicit native CUDA, or GDAL/NumPy")
+    args=parser.parse_args()
+    selected=args.raster_engine or ('reference' if args.backend=='cpu' else 'cugeo')
+    if selected=='reference' or args.dem_zip is None:
+        runtime=nullcontext(None)
+    else:
+        from raster_gpu import CuGeoRaster,NativeRaster
+        runtime=CuGeoRaster() if selected=='cugeo' else NativeRaster()
+    with runtime as engine:
+        reconstruct(args,engine)

@@ -1,0 +1,104 @@
+{
+  "packaged_viewer": {
+    "raster_engine": "cuGeo Raster + CuPy",
+    "compared_with": "native CUDA raster",
+    "matching_survey_records_excluding_engine_name": 30,
+    "matching_photo_intervals": 24,
+    "max_volume_difference_m3": 0.0,
+    "identical_terrain_and_profiles": true,
+    "decoded_layers_equal": [
+      "maps",
+      "detailMasks"
+    ]
+  },
+  "native_cuda_vs_reference": {
+    "surveys": 30,
+    "aerial_flights": 24,
+    "raster_engine": "native CUDA raster",
+    "cuGeo_raster_run": false,
+    "max_volume_difference_m3": 0.0,
+    "max_absolute_differences_by_column": {
+      "metrics": {
+        "phase": 0,
+        "grid_cells_per_survey": 0,
+        "area_km2": 0.0,
+        "new_km2": 0.0,
+        "earlier_only_km2": 0.0,
+        "shared_km2": 0.0,
+        "datum_offset_m": 0.0,
+        "stable_cells": 0,
+        "stable_median_m": 0.0,
+        "stable_NMAD_m": 0.0,
+        "display_threshold_m": 0.0,
+        "new_volume_Mm3": 0.0,
+        "old_net_volume_Mm3": 0.0,
+        "new_valid_pct": 1.4210854715202004e-14,
+        "cumulative_valid_pct": 1.4210854715202004e-14,
+        "cumulative_Mm3": 0.0,
+        "shared_valid_pct": 1.4210854715202004e-14,
+        "published_volume_Mm3": 0.0,
+        "published_difference_Mm3": 0.0
+      },
+      "photoIntervals": {
+        "new_km2": 0.0,
+        "earlier_only_km2": 0.0,
+        "display_threshold_m": 0.0,
+        "new_volume_Mm3": 0.0,
+        "old_net_volume_Mm3": 0.0,
+        "new_valid_pct": 1.4210854715202004e-14,
+        "shared_valid_pct": 1.4210854715202004e-14
+      }
+    },
+    "identical_viewer_products": [
+      "maps",
+      "profiles",
+      "photos",
+      "markedPhotos",
+      "detailMasks",
+      "terrain",
+      "hybrids",
+      "bounds",
+      "section",
+      "sha256"
+    ],
+    "timings_s": {
+      "original_reconstruction": 170.48982980003348,
+      "v2_reconstruction": 169.01567069999874
+    },
+    "grid_comparison": {
+      "grid": {
+        "finite_cell_pairs": 76744843,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0
+      },
+      "flow_edge": {
+        "finite_cell_pairs": 337150,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0
+      },
+      "thickness": {
+        "finite_cell_pairs": 12513783,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0
+      },
+      "change_on_earlier_lava": {
+        "finite_cell_pairs": 11215976,
+        "validity_mismatches": 0,
+        "max_abs_m": 0.0
+      }
+    },
+    "cugeo_footprint_comparison": {
+      "cell_labels_checked": 155193750,
+      "differences_from_GEOS": 0
+    },
+    "viewer_checks": {
+      "survey_stops": 30,
+      "photo_stops": 24,
+      "layers": 3,
+      "cross_sections_during_playback": true,
+      "camera_controls": true,
+      "fullscreen": true,
+      "triangles_rendered": 45880
+    }
+  }
+}
