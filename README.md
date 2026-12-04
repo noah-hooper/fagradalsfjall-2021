@@ -1,6 +1,5 @@
 # Fagradalsfjall 2021
 
-When did lava cover new ground, and when did it thicken within an existing flow? This offline viewer follows the 2021 Fagradalsfjall eruption in Iceland through 30 elevation surveys and 24 aerial mosaics. Scrub through the eruption, orbit the terrain, or draw cross-sections across a valley to follow its changing elevation.
 
 ![Aerial photograph of the lava field and surrounding valleys draped over the 3D terrain](docs/terrain.jpg)
 
